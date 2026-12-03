@@ -311,7 +311,7 @@ footer { background: #fff; border-top: 1px solid var(--line); padding: 44px 0 28
   transition: transform .24s cubic-bezier(.22,.8,.24,1), box-shadow .24s ease, background-color .2s ease;
   will-change: transform;
 }
-.wa-float.show { display: inline-flex; animation: waEnter .34s cubic-bezier(.22,.8,.24,1) both; }
+.wa-float.show { display: inline-flex; animation: waEnter .34s cubic-bezier(.22,.8,.24,1) backwards; }
 .wa-float svg { width: 22px; height: 22px; transform-origin: 50% 50%; animation: waIcon 6s ease-in-out infinite; transition: transform .24s cubic-bezier(.22,.8,.24,1); }
 @media (hover: hover) {
   .wa-float:hover:not(.is-pressed):not(.is-opening) { transform: translateY(-2px) scale(1.015); box-shadow: 0 20px 40px -14px rgba(16, 90, 48, .8); }
