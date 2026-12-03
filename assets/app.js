@@ -180,6 +180,26 @@
       .finally(function () { clearTimeout(timer); });
   }
 
+  /* ---------------- botão de whatsapp ---------------- */
+  function setupWhatsAppButton() {
+    var float = $('#waFloat');
+    if (!float) return;
+    var release = function () { float.classList.remove('is-pressed'); };
+    float.addEventListener('pointerdown', function () { float.classList.add('is-pressed'); });
+    ['pointerup', 'pointercancel', 'pointerleave', 'blur'].forEach(function (name) {
+      float.addEventListener(name, release);
+    });
+    float.addEventListener('keydown', function (event) {
+      if (event.key === 'Enter' || event.key === ' ') float.classList.add('is-pressed');
+    });
+    float.addEventListener('keyup', release);
+    float.addEventListener('click', function () {
+      release();
+      float.classList.add('is-opening');
+      setTimeout(function () { float.classList.remove('is-opening'); }, 600);
+    });
+  }
+
   /* ---------------- formulário ---------------- */
   function validate(data) {
     var errors = {};
@@ -351,6 +371,7 @@
   renderThemes();
   setupNav();
   setupReveal();
+  setupWhatsAppButton();
   setupForm();
   setupPhoneMask();
   setWhatsApp(cfg.whatsapp);
