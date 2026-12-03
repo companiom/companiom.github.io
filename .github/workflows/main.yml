@@ -1,18 +1,13 @@
-name: Importar e publicar site
+name: Importar site da origem historica (manual)
 
+# Execucao manual apenas: use em Actions > Run workflow quando quiser
+# reimportar os arquivos de orenandnv/companion. Nao roda em push,
+# para nao sobrescrever edicoes feitas neste repositorio.
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 permissions:
   contents: write
-  pages: write
-  id-token: write
-
-concurrency:
-  group: pages
-  cancel-in-progress: false
 
 jobs:
   importar:
@@ -30,7 +25,6 @@ jobs:
           cp -r /tmp/src/docs .
           cp /tmp/src/README.md .
           touch .nojekyll
-          rm -f importar-site.yml
           echo '--- inventario da origem (sha256) ---'
           (cd /tmp/src/site && find . -type f -print0 | sort -z | xargs -0 sha256sum)
       - name: Commitar arquivos importados
