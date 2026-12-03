@@ -564,7 +564,7 @@
       container.innerHTML =
         '<div class="hero-strip"><div><h2>' + escapeHtml(company.name || '') + '</h2>' +
         '<p>Plano ' + escapeHtml(company.plan_id || 'a definir') + ' · ' + statusTag(company.subscription_status) + ' · tema ' + escapeHtml(company.theme || 'aurora') + '</p></div>' +
-        '<div class="spacer"></div><a class="btn ghost" href="../index.html#temas">Ver temas</a></div>' +
+        '<div class="spacer"></div><a class="btn ghost" href="../index.html#personalizacao">Ver personalização</a></div>' +
         '<div class="cards-grid">' +
         '<div class="stat"><small>Equipe ativa</small><b>' + (c.employees || 0) + '</b><span>de ' + (company.seats_limit || 0) + ' assentos</span></div>' +
         '<div class="stat"><small>Tarefas abertas</small><b>' + (c.open_tasks || 0) + '</b><span>em andamento</span></div>' +

@@ -9,59 +9,99 @@
   var $ = function (sel, root) { return (root || document).querySelector(sel); };
   var $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
 
-  /* ---------------- temas ---------------- */
-  var THEMES = [
-    { id: 'aurora', name: 'Aurora', desc: 'Azul de produto com esmeralda: a identidade padrão do Companion.', primary: '#2b5ce6', accent: '#10b981', bg: '#f5f7fc', card: '#ffffff', ink: '#0a1222', muted: '#5b6880', line: '#e3e8f2', font: "'Space Grotesk', sans-serif", radius: '12px' },
-    { id: 'vermelho-vivo', name: 'Brasa', desc: 'Vermelho intenso com amarelo de apoio, para operações de alto ritmo.', primary: '#d92d20', accent: '#f5b301', bg: '#fdf6f4', card: '#ffffff', ink: '#2a1210', muted: '#7c5a55', line: '#f1ded9', font: "'Inter', sans-serif", radius: '10px' },
-    { id: 'azul-confianca', name: 'Atacado', desc: 'Azul firme com amarelo, leitura rápida e foco em volume.', primary: '#1256a0', accent: '#ffc400', bg: '#f4f8fd', card: '#ffffff', ink: '#0c1c2e', muted: '#5a6b7f', line: '#dbe6f2', font: "'Inter', sans-serif", radius: '8px' },
-    { id: 'verde-fresco', name: 'Jardim', desc: 'Verde e azul, sensação de frescor e cuidado com o detalhe.', primary: '#0f7b4f', accent: '#2b5ce6', bg: '#f2faf6', card: '#ffffff', ink: '#0d231a', muted: '#527365', line: '#d8eee2', font: "'Space Grotesk', sans-serif", radius: '14px' },
-    { id: 'roxo-varejo', name: 'Nobre', desc: 'Vinho e dourado para uma apresentação mais sofisticada.', primary: '#7b1e4b', accent: '#c9a227', bg: '#fbf5f8', card: '#ffffff', ink: '#241019', muted: '#7a5a67', line: '#efdde6', font: "'Space Grotesk', sans-serif", radius: '12px' },
-    { id: 'amarelo-energia', name: 'Magia', desc: 'Azul profundo com rosa vibrante, para marcas próximas do público.', primary: '#3a1d8a', accent: '#ff4f9a', bg: '#f7f4fd', card: '#ffffff', ink: '#1a1030', muted: '#675a85', line: '#e6ddf4', font: "'Inter', sans-serif", radius: '16px' },
-    { id: 'azul-noite', name: 'Casa', desc: 'Azul escuro com vermelho, contraste alto e aparência sólida.', primary: '#123a8f', accent: '#e03c31', bg: '#f3f6fc', card: '#ffffff', ink: '#0b1730', muted: '#5b6a85', line: '#dde5f3', font: "'Inter', sans-serif", radius: '10px' },
-    { id: 'vermelho-classico', name: 'Ponto', desc: 'Vermelho clássico com amarelo, familiar e direto.', primary: '#c8102e', accent: '#ffd100', bg: '#fdf5f5', card: '#ffffff', ink: '#2a0d12', muted: '#7d5a60', line: '#f2dcdd', font: "'Inter', sans-serif", radius: '9px' },
-    { id: 'laranja-impulso', name: 'Litoral', desc: 'Azul claro com laranja, leveza e energia para o atendimento.', primary: '#0b6fb8', accent: '#ff7a1a', bg: '#f3f9fe', card: '#ffffff', ink: '#0a2233', muted: '#526f82', line: '#d9e9f4', font: "'Space Grotesk', sans-serif", radius: '14px' },
-    { id: 'grafite-premium', name: 'Grafite', desc: 'Grafite e âmbar, interface discreta com foco no conteúdo.', primary: '#2f3542', accent: '#d99a2b', bg: '#f6f6f8', card: '#ffffff', ink: '#15181f', muted: '#626876', line: '#e2e3e8', font: "'Inter', sans-serif", radius: '10px' },
+  /* ---------------- personalização (white label) ---------------- */
+  // Referências conceituais do ranking Merco Empresas Brasil 2026.
+  // São apenas paletas de exemplo, sem vínculo, autorização ou uso de marcas.
+  var IDENTITIES = [
+    { id: 'natura', name: 'Natura', desc: 'terracota e verde em superfícies quentes e acolhedoras.', primary: '#a8552c', accent: '#2f6b4f', bg: '#fbf6f1', card: '#ffffff', ink: '#2b1a12', muted: '#7a6557', line: '#eedfd4', font: "Georgia, 'Times New Roman', serif", radius: '14' },
+    { id: 'mercado-livre', name: 'Mercado Livre', desc: 'azul profundo com amarelo de alto contraste.', primary: '#2d3277', accent: '#f5c400', bg: '#f6f7fb', card: '#ffffff', ink: '#14163a', muted: '#5d6080', line: '#e2e4ef', font: "'Inter', sans-serif", radius: '8' },
+    { id: 'boticario', name: 'Grupo Boticário', desc: 'verde profundo com rosa, elegante e próximo.', primary: '#0a6b4e', accent: '#e34f7a', bg: '#f2faf6', card: '#ffffff', ink: '#0c231a', muted: '#527365', line: '#d8eee2', font: "'Space Grotesk', sans-serif", radius: '16' },
+    { id: 'itau', name: 'Itaú Unibanco', desc: 'laranja quente com azul institucional.', primary: '#ec7000', accent: '#003399', bg: '#fdf7f1', card: '#ffffff', ink: '#2a1a0c', muted: '#7d6a58', line: '#f2e2d3', font: "'Inter', sans-serif", radius: '8' },
+    { id: 'ambev', name: 'Ambev', desc: 'azul firme com dourado, leitura direta e sólida.', primary: '#003b7a', accent: '#f2b705', bg: '#f4f8fd', card: '#ffffff', ink: '#0c1c2e', muted: '#5a6b7f', line: '#dbe6f2', font: "'Inter', sans-serif", radius: '10' },
+    { id: 'toyota', name: 'Toyota', desc: 'vermelho preciso com grafite de apoio.', primary: '#d71920', accent: '#2f3542', bg: '#fdf6f6', card: '#ffffff', ink: '#2a1012', muted: '#7c5a5d', line: '#f0dcdd', font: "'Inter', sans-serif", radius: '6' },
+    { id: 'nubank', name: 'Nubank', desc: 'roxo marcante com detalhe em turquesa.', primary: '#820ad1', accent: '#00b8a9', bg: '#faf5ff', card: '#ffffff', ink: '#230b33', muted: '#6f5a80', line: '#ecdcf7', font: "'Space Grotesk', sans-serif", radius: '18' },
+    { id: 'magalu', name: 'Magazine Luiza', desc: 'azul vivo com magenta, próximo do público.', primary: '#0086ff', accent: '#ff4f9a', bg: '#f4f9ff', card: '#ffffff', ink: '#0a2233', muted: '#526f82', line: '#d9e9f4', font: "'Inter', sans-serif", radius: '14' },
+    { id: 'coca-cola', name: 'Coca-Cola', desc: 'vermelho clássico sobre superfícies claras.', primary: '#e0201b', accent: '#ffffff', bg: '#fdf5f5', card: '#ffffff', ink: '#2a0d12', muted: '#7d5a60', line: '#f2dcdd', font: "'Inter', sans-serif", radius: '9' },
+    { id: 'nestle', name: 'Nestlé', desc: 'azul escuro com marrom, sóbrio e tradicional.', primary: '#1b3c8c', accent: '#8b5a2b', bg: '#f4f6fb', card: '#ffffff', ink: '#101a30', muted: '#5a6a85', line: '#dde3ef', font: "'Inter', sans-serif", radius: '11' },
   ];
 
-  function applyTheme(theme) {
-    var el = $('#themePreview');
-    if (!el) return;
-    el.style.setProperty('--tp-primary', theme.primary);
-    el.style.setProperty('--tp-accent', theme.accent);
-    el.style.setProperty('--tp-bg', theme.bg);
-    el.style.setProperty('--tp-card', theme.card);
-    el.style.setProperty('--tp-ink', theme.ink);
-    el.style.setProperty('--tp-muted', theme.muted);
-    el.style.setProperty('--tp-line', theme.line);
-    el.style.setProperty('--tp-font', theme.font);
-    el.style.setProperty('--tp-radius', theme.radius);
-    el.style.setProperty('--tp-on-primary', '#ffffff');
-    el.style.setProperty('--tp-on-accent', '#12200f');
-    $('#themeName').textContent = theme.name;
-    $('#themeDesc').textContent = theme.desc;
-    $('#themeMeta').innerHTML =
-      '<span>Primária <code>' + theme.primary + '</code></span>' +
-      '<span>Destaque <code>' + theme.accent + '</code></span>' +
-      '<span>Cartões <code>' + theme.card + '</code></span>';
-    $$('.theme-chip').forEach(function (chip) {
-      chip.setAttribute('aria-pressed', String(chip.dataset.theme === theme.id));
+  var demoPalette = { bg: '#f7f9fe', card: '#ffffff', ink: '#0a1222', muted: '#5b6880', line: '#e6ebf5' };
+
+  function luminance(hex) {
+    var value = String(hex || '').replace('#', '');
+    if (value.length === 3) value = value.split('').map(function (c) { return c + c; }).join('');
+    if (value.length !== 6) return 0;
+    var rgb = [0, 2, 4].map(function (i) {
+      var c = parseInt(value.slice(i, i + 2), 16) / 255;
+      return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
     });
+    return 0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2];
   }
 
-  function renderThemes() {
+  function inkOn(hex) { return luminance(hex) > 0.45 ? '#101828' : '#ffffff'; }
+
+  function applyIdentityDemo() {
+    var el = $('#themePreview');
+    var primary = $('#idPrimary');
+    var accent = $('#idAccent');
+    if (!el || !primary || !accent) return;
+    var dark = $('#idDark').checked;
+    var palette = dark
+      ? { bg: '#0b1425', card: '#16233b', ink: '#f3f6fc', muted: '#9fb0c9', line: '#26344f' }
+      : demoPalette;
+    el.classList.toggle('dark', dark);
+    el.style.setProperty('--tp-primary', primary.value);
+    el.style.setProperty('--tp-accent', accent.value);
+    el.style.setProperty('--tp-on-primary', inkOn(primary.value));
+    el.style.setProperty('--tp-on-accent', inkOn(accent.value));
+    el.style.setProperty('--tp-bg', palette.bg);
+    el.style.setProperty('--tp-card', palette.card);
+    el.style.setProperty('--tp-ink', palette.ink);
+    el.style.setProperty('--tp-muted', palette.muted);
+    el.style.setProperty('--tp-line', palette.line);
+    el.style.setProperty('--tp-font', $('#idFont').value);
+    el.style.setProperty('--tp-radius', $('#idRadius').value + 'px');
+    $('#idRadiusOut').textContent = $('#idRadius').value + ' px';
+    var company = ($('#idCompany').value || 'Sua Empresa').trim().slice(0, 24) || 'Sua Empresa';
+    $('#tpCompany').textContent = company;
+    $('#tpInitial').textContent = company.charAt(0).toUpperCase();
+  }
+
+  function applyIdentity(identity) {
+    $('#idPrimary').value = identity.primary;
+    $('#idAccent').value = identity.accent;
+    $('#idFont').value = identity.font;
+    $('#idRadius').value = identity.radius;
+    demoPalette = { bg: identity.bg, card: identity.card, ink: identity.ink, muted: identity.muted, line: identity.line };
+    $$('.theme-chip').forEach(function (chip) {
+      chip.setAttribute('aria-pressed', String(chip.dataset.identity === identity.id));
+    });
+    var note = $('#identityNote');
+    if (note) note.textContent = 'Inspiração ' + identity.name + ': ' + identity.desc + ' Referência conceitual, sem vínculo com a empresa citada.';
+    applyIdentityDemo();
+  }
+
+  function setupIdentityDemo() {
     var picker = $('#themePicker');
     if (!picker) return;
-    picker.innerHTML = THEMES.map(function (t) {
-      return '<button class="theme-chip" type="button" data-theme="' + t.id + '" aria-pressed="false">' +
-        '<i style="background:' + t.primary + '"></i>' + t.name + '</button>';
+    picker.innerHTML = IDENTITIES.map(function (identity) {
+      return '<button class="theme-chip" type="button" data-identity="' + identity.id + '" aria-pressed="false" title="Aplicar esta inspiração na prévia">' +
+        '<i style="background:linear-gradient(135deg,' + identity.primary + ' 55%,' + identity.accent + ' 55%)"></i>' + identity.name + '</button>';
     }).join('');
     picker.addEventListener('click', function (event) {
       var chip = event.target.closest('.theme-chip');
       if (!chip) return;
-      var theme = THEMES.find(function (t) { return t.id === chip.dataset.theme; });
-      if (theme) applyTheme(theme);
+      var identity = IDENTITIES.find(function (item) { return item.id === chip.dataset.identity; });
+      if (identity) applyIdentity(identity);
     });
-    applyTheme(THEMES[0]);
+    ['idPrimary', 'idAccent', 'idFont', 'idRadius', 'idDark', 'idCompany'].forEach(function (id) {
+      var field = document.getElementById(id);
+      if (field) field.addEventListener('input', function () {
+        $$('.theme-chip').forEach(function (chip) { chip.setAttribute('aria-pressed', 'false'); });
+        applyIdentityDemo();
+      });
+    });
+    applyIdentityDemo();
   }
 
   /* ---------------- whatsapp ---------------- */
@@ -368,7 +408,7 @@
     });
   }
 
-  renderThemes();
+  setupIdentityDemo();
   setupNav();
   setupReveal();
   setupWhatsAppButton();

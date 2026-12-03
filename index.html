@@ -53,7 +53,7 @@
       <a href="#recursos">Recursos</a>
       <a href="#aplicativo">Aplicativo</a>
       <a href="#painel">Painel</a>
-      <a href="#temas">Temas</a>
+      <a href="#personalizacao">Personalização</a>
       <a href="#planos">Planos</a>
     </nav>
     <div class="top-actions">
@@ -78,7 +78,7 @@
         <ul class="hero-facts">
           <li><svg><use href="#i-cloud"/></svg>Funciona offline e sincroniza depois</li>
           <li><svg><use href="#i-lock"/></svg>Dados isolados por empresa</li>
-          <li><svg><use href="#i-palette"/></svg>Dez temas prontos</li>
+          <li><svg><use href="#i-palette"/></svg>Identidade visual da sua empresa</li>
         </ul>
       </div>
       <div class="hero-art">
@@ -190,25 +190,43 @@
           <li><svg><use href="#i-check"/></svg>Dashboard, funcionários, matrículas, setores e filiais.</li>
           <li><svg><use href="#i-check"/></svg>Escalas, jornadas, atividades, tarefas, demandas e metas.</li>
           <li><svg><use href="#i-check"/></svg>Relatórios, indicadores e exportação em PDF.</li>
-          <li><svg><use href="#i-check"/></svg>Tema, notificações e configurações da empresa.</li>
+          <li><svg><use href="#i-check"/></svg>Identidade visual, notificações e configurações da empresa.</li>
         </ul>
         <div style="margin-top:22px"><a class="btn soft" href="painel/">Abrir painel da empresa</a></div>
       </div>
     </div>
   </section>
 
-  <div class="themes-wrap" id="temas">
+  <div class="themes-wrap" id="personalizacao">
     <section>
       <div class="wrap">
         <div class="section-head reveal">
           <span class="kicker">Personalização</span>
-          <h2>Dez temas, uma identidade que continua sendo Companion.</h2>
-          <p>Combinações de cor, tipografia e acabamento inspiradas no varejo brasileiro — sem copiar marcas. Escolha, pré-visualize e aplique para toda a empresa.</p>
+          <h2>Seu negócio, sua identidade. O Companion se adapta à identidade visual da sua empresa.</h2>
+          <p>O Companion é white label. A identidade não vem de uma coleção fechada de temas: cada empresa constrói a própria experiência — cores, tipografia, logotipo, ícones, bordas, botões e modo claro ou escuro — e confere a prévia antes de aplicar.</p>
         </div>
-        <div class="theme-picker" id="themePicker" role="group" aria-label="Pré-visualizar temas"></div>
-        <div class="theme-stage">
-          <div class="theme-preview reveal" id="themePreview" aria-live="polite">
-            <div class="tp-top"><div class="tp-brand"><i>C</i>Companion</div><span class="tp-button">Registrar</span></div>
+        <div class="identity-demo reveal">
+          <div class="identity-controls" role="group" aria-label="Demonstração de personalização">
+            <div class="id-field"><label for="idCompany">Nome da empresa</label><input id="idCompany" type="text" maxlength="24" value="Sua Empresa" autocomplete="organization"></div>
+            <div class="id-row">
+              <div class="id-field"><label for="idPrimary">Cor principal</label><input id="idPrimary" type="color" value="#2b5ce6"></div>
+              <div class="id-field"><label for="idAccent">Cor de destaque</label><input id="idAccent" type="color" value="#10b981"></div>
+            </div>
+            <div class="id-row">
+              <div class="id-field"><label for="idFont">Tipografia</label>
+                <select id="idFont">
+                  <option value="'Inter', sans-serif">Inter</option>
+                  <option value="'Space Grotesk', sans-serif">Space Grotesk</option>
+                  <option value="Georgia, 'Times New Roman', serif">Serifada</option>
+                </select>
+              </div>
+              <div class="id-field"><label for="idRadius">Arredondamento <output id="idRadiusOut">12 px</output></label><input id="idRadius" type="range" min="0" max="22" step="1" value="12"></div>
+            </div>
+            <label class="id-switch"><input id="idDark" type="checkbox"> <span>Modo escuro</span></label>
+            <p class="id-hint">Esta prévia é uma demonstração. No Companion, cada empresa salva a própria identidade, vinculada ao seu ambiente e isolada das demais.</p>
+          </div>
+          <div class="theme-preview" id="themePreview" aria-live="polite">
+            <div class="tp-top"><div class="tp-brand"><i id="tpInitial">S</i><span id="tpCompany">Sua Empresa</span></div><span class="tp-button">Registrar</span></div>
             <div class="tp-main">
               <span class="tp-tag">Jornada ativa</span>
               <h3 class="tp-h">Bom dia, equipe.</h3>
@@ -220,11 +238,26 @@
               </div>
             </div>
           </div>
-          <div class="theme-notes reveal">
-            <h3 id="themeName">Aurora</h3>
-            <p id="themeDesc">Azul de produto com esmeralda: a identidade padrão do Companion.</p>
-            <div class="theme-meta" id="themeMeta"></div>
-          </div>
+        </div>
+        <ul class="identity-list reveal">
+          <li>Cores principais e secundárias</li>
+          <li>Cores de destaque</li>
+          <li>Fundo e superfícies</li>
+          <li>Tipografia</li>
+          <li>Logotipo da empresa</li>
+          <li>Ícones e elementos visuais</li>
+          <li>Bordas e arredondamentos</li>
+          <li>Estilo dos botões</li>
+          <li>Aparência do aplicativo</li>
+          <li>Aparência do painel web</li>
+          <li>Modo claro e escuro</li>
+          <li>Prévia antes de aplicar</li>
+        </ul>
+        <div class="identity-refs reveal">
+          <h3>Inspirações de identidade</h3>
+          <p>Referências conceituais do ranking <a href="https://www.merco.info/br/ranking-merco-empresas?edicion=2026" target="_blank" rel="noopener noreferrer">Merco Empresas Brasil 2026</a>. São apenas exemplos da variedade visual que o Companion comporta — sem vínculo, autorização, patrocínio ou uso de logotipos e marcas das empresas citadas.</p>
+          <div class="theme-picker" id="themePicker" role="group" aria-label="Aplicar uma inspiração de identidade"></div>
+          <p class="identity-ref-note" id="identityNote">Comece pela sua própria combinação: ajuste as cores ao lado.</p>
         </div>
       </div>
     </section>
@@ -298,7 +331,8 @@
         <details><summary>Funciona sem internet?</summary><p>Sim. Registros ficam em fila local com identificador único e são reenviados quando a conexão volta. O painel indica o que ainda está pendente de sincronização.</p></details>
         <details><summary>Como funciona a matrícula do gerente?</summary><p>O gerente pode alterar a própria matrícula no aplicativo após confirmar a identidade. O servidor valida a disponibilidade e atualiza o vínculo. O nível de autorização nunca vem do aparelho.</p></details>
         <details><summary>Os dados de uma empresa ficam visíveis para outra?</summary><p>Não. Toda consulta é filtrada pelo identificador da empresa presente na sessão assinada pelo servidor. Requisições com identificadores trocados manualmente são recusadas e registradas.</p></details>
-        <details><summary>Dá para mudar o visual?</summary><p>Sim. São dez temas prontos, com pré-visualização, aplicáveis ao aplicativo e ao painel. A estrutura e a marca Companion continuam reconhecíveis.</p></details>
+        <details><summary>O Companion tem temas fixos?</summary><p>Não. O Companion é white label e não trabalha com uma coleção fechada de temas. Cada empresa monta a própria identidade — cores principal e de destaque, fundo e superfícies, tipografia, logotipo, ícones, bordas, estilo dos botões e modo claro ou escuro — e confere a prévia antes de aplicar.</p></details>
+        <details><summary>A identidade de uma empresa afeta as outras?</summary><p>Não. As configurações visuais ficam vinculadas ao ambiente da empresa e são independentes. Uma empresa não vê nem altera a identidade de outra.</p></details>
         <details><summary>Como são cobradas as assinaturas?</summary><p>As condições são definidas na proposta. A estrutura já prevê plano, limite de funcionários, vencimento e histórico de pagamentos; a cobrança online será ativada quando o provedor for configurado.</p></details>
       </div>
     </div>
@@ -315,7 +349,7 @@
         </a>
         <p>Software de gestão de jornada, escalas, tarefas e resultados para empresas de diferentes segmentos.</p>
       </div>
-      <div><h5>Produto</h5><ul><li><a href="#recursos">Recursos</a></li><li><a href="#aplicativo">Aplicativo</a></li><li><a href="#painel">Painel web</a></li><li><a href="#temas">Temas</a></li><li><a href="#planos">Planos</a></li></ul></div>
+      <div><h5>Produto</h5><ul><li><a href="#recursos">Recursos</a></li><li><a href="#aplicativo">Aplicativo</a></li><li><a href="#painel">Painel web</a></li><li><a href="#personalizacao">Personalização</a></li><li><a href="#planos">Planos</a></li></ul></div>
       <div><h5>Empresa</h5><ul><li><a href="#contratar">Contratação</a></li><li><a href="#faq">Dúvidas</a></li><li><a href="privacidade.html">Privacidade</a></li><li><a href="termos.html">Termos de uso</a></li></ul></div>
       <div><h5>Acesso</h5><ul><li><a href="painel/">Painel da empresa</a></li><li><a href="admin/">Administração</a></li><li><a id="footWhats" href="#" target="_blank" rel="noopener">WhatsApp</a></li><li><a id="footEmail" href="#">E-mail</a></li></ul></div>
     </div>
