@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Companion — a operação da sua empresa, organizada</title>
+<meta name="description" content="Companion reúne jornada, escalas, tarefas, metas, demandas e relatórios no aplicativo do time e no painel da gestão. Multiempresa, com a identidade da sua empresa.">
+<meta name="theme-color" content="#0a1222">
+<meta property="og:title" content="Companion — a operação da sua empresa, organizada">
+<meta property="og:description" content="Jornada, escalas, tarefas, metas e relatórios em um só lugar. Aplicativo para o time, painel para a gestão.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232b5ce6'/%3E%3Cpath d='M41 21.5a13.5 13.5 0 1 0 0 21' fill='none' stroke='%23fff' stroke-width='5.5' stroke-linecap='round'/%3E%3Ccircle cx='44.5' cy='32' r='4.3' fill='%2310b981'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body id="topo">
+<a class="skip" href="#produto">Ir para o conteúdo</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18"/></symbol>
+  <symbol id="i-coffee" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 9h12v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V9Z"/><path d="M16 10h2a2 2 0 0 1 0 4h-2M4 3v2M8 3v2M12 3v2"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></symbol>
+  <symbol id="i-inbox" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 13h5l2 3h2l2-3h5"/><path d="M5 5h14l2 8v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4l2-8Z"/></symbol>
+  <symbol id="i-camera" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.2"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M14 3H6v18h12V7l-4-4Z"/><path d="M14 3v4h4M9 13h6M9 17h6"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+  <symbol id="i-gauge" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 18a8 8 0 1 1 16 0"/><path d="M12 14 16 9"/><circle cx="12" cy="18" r="1.4"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20a6 6 0 0 1 12 0"/><circle cx="17.5" cy="9.5" r="2.4"/><path d="M15 20a5 5 0 0 1 6-4.6"/></symbol>
+  <symbol id="i-palette" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3a9 9 0 1 0 0 18h1.5a2 2 0 0 0 0-4H13a2 2 0 0 1 0-4h4a4 4 0 0 0 4-4c0-3.3-4-6-9-6Z"/><circle cx="7.5" cy="10" r="1"/><circle cx="10" cy="6.8" r="1"/><circle cx="14.2" cy="7" r="1"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-cloud" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M7 18a4 4 0 0 1-.5-8A6 6 0 0 1 18 9.5 3.5 3.5 0 0 1 17.5 18H7Z"/><path d="m10 14 2 2 3-3"/></symbol>
+  <symbol id="i-wa" viewBox="0 0 32 32" fill="currentColor"><path d="M16 3a13 13 0 0 0-11 20L3 29l6.2-1.9A13 13 0 1 0 16 3Zm0 23.6c-2 0-3.9-.5-5.5-1.5l-.4-.2-3.7 1.1 1.1-3.6-.3-.4A10.6 10.6 0 1 1 16 26.6Zm5.9-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-.9 1.2-.2.2-.4.2-.7.1a8.6 8.6 0 0 1-4.3-3.8c-.3-.5.3-.5.9-1.7.1-.2 0-.4 0-.5s-.7-1.7-1-2.3c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.2-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.7 5.9 5.1 2.9 1.2 3.5 1 4.1.9.6-.1 1.9-.8 2.2-1.6.3-.8.3-1.4.2-1.6-.1-.1-.3-.2-.6-.4Z"/></symbol>
+</svg>
+
+<header class="topbar" id="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="#topo" aria-label="Companion — início">
+      <svg viewBox="0 0 64 64" aria-hidden="true">
+        <rect width="64" height="64" rx="16" fill="#2b5ce6"/>
+        <path d="M41 21.5a13.5 13.5 0 1 0 0 21" fill="none" stroke="#fff" stroke-width="5.5" stroke-linecap="round"/>
+        <circle cx="44.5" cy="32" r="4.3" fill="#10b981"/>
+      </svg>
+      <span><small>Plataforma de operação</small><b>Companion</b></span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Seções">
+      <a href="#produto">Produto</a>
+      <a href="#recursos">Recursos</a>
+      <a href="#aplicativo">Aplicativo</a>
+      <a href="#painel">Painel</a>
+      <a href="#temas">Temas</a>
+      <a href="#planos">Planos</a>
+    </nav>
+    <div class="top-actions">
+      <a class="btn ghost small keep" href="painel/">Entrar</a>
+      <a class="btn small" href="#contratar">Solicitar demonstração</a>
+      <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav" aria-label="Abrir menu"><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="produto">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">Software de operação multiempresa</span>
+        <h1>A operação da sua empresa, <em>organizada em um só lugar.</em></h1>
+        <p class="lead">Jornada, escalas, tarefas, metas, demandas e relatórios no aplicativo do time e no painel da gestão. Cada empresa com seu ambiente, seus setores e sua identidade visual.</p>
+        <div class="hero-cta">
+          <a class="btn" href="#contratar">Solicitar demonstração</a>
+          <a class="btn ghost" href="#recursos">Conhecer os recursos</a>
+        </div>
+        <ul class="hero-facts">
+          <li><svg><use href="#i-cloud"/></svg>Funciona offline e sincroniza depois</li>
+          <li><svg><use href="#i-lock"/></svg>Dados isolados por empresa</li>
+          <li><svg><use href="#i-palette"/></svg>Dez temas prontos</li>
+        </ul>
+      </div>
+      <div class="hero-art">
+        <div class="phone" aria-hidden="true">
+          <div class="phone-screen">
+            <div class="phone-status"><span>07:58</span><span>Companion</span></div>
+            <div class="phone-head"><div><b>Bom dia, Ana</b><div style="font-size:10px;color:#7b879e">Unidade Centro · Geral</div></div><span class="phone-avatar">AS</span></div>
+            <div class="phone-card">
+              <span class="phone-label">Jornada de hoje</span>
+              <div class="phone-big">07:58 — em andamento</div>
+              <span class="phone-pill">● Registrada no servidor</span>
+              <div class="phone-row"><i>☕</i>Descanso <b>12:00–13:00</b></div>
+              <div class="phone-row"><i>✓</i>Checklist de abertura <b>4/6</b></div>
+            </div>
+            <div class="phone-card">
+              <span class="phone-label">Tarefas do setor</span>
+              <div class="phone-row"><i>◷</i>Conferir validade <b>hoje</b></div>
+              <div class="phone-row"><i>◷</i>Organizar reposição <b>14:00</b></div>
+            </div>
+            <div class="phone-tab"><span>Início</span><span>Tarefas</span><span>Escala</span><span>Mais</span></div>
+          </div>
+        </div>
+        <div class="phone-badge" aria-hidden="true">
+          <span class="dot"><svg style="width:16px;height:16px"><use href="#i-check"/></svg></span>
+          <div><b>Sincronizado</b><small>Última atualização agora</small></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="strip">
+    <div class="wrap strip-inner">
+      <span><b>Multiempresa</b> · filiais e setores independentes</span>
+      <span><b>Offline-first</b> · fila de operações e reenvio</span>
+      <span><b>Gestão web</b> · computador e celular</span>
+      <span><b>White label</b> · a identidade da sua empresa</span>
+    </div>
+  </div>
+
+  <section id="recursos">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="kicker">Recursos</span>
+        <h2>O que a operação precisa, sem planilhas paralelas.</h2>
+        <p>Cada recurso foi desenhado para o dia a dia de quem está no salão e para quem precisa enxergar o resultado.</p>
+      </div>
+      <div class="grid features">
+        <article class="feature reveal"><div class="ico"><svg><use href="#i-clock"/></svg></div><h3>Registro de jornada</h3><p>Entrada, saída e descansos com histórico auditável e correção registrada.</p></article>
+        <article class="feature reveal"><div class="ico"><svg><use href="#i-list"/></svg></div><h3>Controle de atividades</h3><p>Rotinas do setor com responsável, prazo e acompanhamento em tempo real de status.</p></article>
+        <article class="feature reveal"><div class="ico"><svg><use href="#i-calendar"/></svg></div><h3>Escalas</h3><p>Monte a escala da semana, troque turnos e publique para a equipe no aplicativo.</p></article>
+        <article class="feature reveal"><div class="ico"><svg><use href="#i-coffee"/></svg></div><h3>Descansos</h3><p>Controle de intervalos por jornada, com alerta de vencimento e saldo do dia.</p></article>
+        <article class="feature reveal"><div class="ico"><svg><use href="#i-check"/></svg></div><h3>Tarefas</h3><p>Distribua tarefas por setor e acompanhe a conclusão, com ou sem conexão.</p></article>
+        <article class="feature reveal"><div class="ico"><svg><use href="#i-target"/></svg></div><h3>Metas</h3><p>Metas coletivas e individuais com progresso calculado a partir das entregas.</p></article>
+        <article class="feature reveal"><div class="ico"><svg><use href="#i-inbox"/></svg></div><h3>Demandas</h3><p>Registre solicitações da operação, priorize e acompanhe até a conclusão.</p></article>
+        <article class="feature reveal"><div class="ico"><svg><use href="#i-camera"/></svg></div><h3>Fotografias</h3><p>Anexe evidências às atividades e mantenha o registro visual do que foi feito.</p></article>
+        <article class="feature reveal"><div class="ico"><svg><use href="#i-chart"/></svg></div><h3>Relatórios</h3><p>Indicadores de presença, entregas e pendências por período, setor e filial.</p></article>
+        <article class="feature reveal"><div class="ico"><svg><use href="#i-file"/></svg></div><h3>PDFs</h3><p>Exporte a jornada e os relatórios para conferência e arquivo.</p></article>
+        <article class="feature accent reveal"><div class="ico"><svg><use href="#i-gauge"/></svg></div><h3>Painel gerencial</h3><p>Visão consolidada da empresa, com pendências e destaques do dia.</p></article>
+        <article class="feature accent reveal"><div class="ico"><svg><use href="#i-users"/></svg></div><h3>Gestão de pessoas</h3><p>Cadastro, matrícula, setor, filial e permissões definidos no servidor.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="aplicativo" style="padding-top:0">
+    <div class="wrap split">
+      <div class="reveal">
+        <span class="kicker">Aplicativo</span>
+        <h2 style="font-family:var(--display);font-size:clamp(28px,3.6vw,38px);letter-spacing:-.03em;margin:12px 0">Um aplicativo, duas experiências.</h2>
+        <p style="color:var(--muted);font-size:16px">A matrícula define o que abre — e quem define o nível de acesso é o servidor, nunca o aparelho.</p>
+        <ul class="checklist">
+          <li><svg><use href="#i-check"/></svg>Funcionário registra jornada, vê a escala e conclui tarefas.</li>
+          <li><svg><use href="#i-check"/></svg>Gerente abre o painel da equipe e também opera quando permitido.</li>
+          <li><svg><use href="#i-check"/></svg>Matrícula validada no servidor, com PIN e bloqueio por tentativas.</li>
+          <li><svg><use href="#i-check"/></svg>Operações ficam na fila local e sobem quando a conexão volta.</li>
+        </ul>
+      </div>
+      <div class="role-cards reveal">
+        <div class="role-card"><div class="ico"><svg><use href="#i-check"/></svg></div><div><h4>Para o funcionário</h4><p>Menos papel, menos dúvida: o dia inteiro na tela inicial, com registro em dois toques e funcionamento offline.</p></div></div>
+        <div class="role-card"><div class="ico"><svg><use href="#i-gauge"/></svg></div><div><h4>Para o gerente</h4><p>Equipe, escala, tarefas e indicadores no mesmo aplicativo, com autorização por nível e trilha de auditoria.</p></div></div>
+        <div class="role-card"><div class="ico"><svg><use href="#i-cloud"/></svg></div><div><h4>Sincronização tolerante a falhas</h4><p>Identificadores únicos evitam duplicidade; reenvio automático após reconexão e registro da última sincronização.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="painel" style="padding-top:0">
+    <div class="wrap split rev">
+      <div class="visual reveal">
+        <div class="web-mock" aria-hidden="true">
+          <div class="web-bar"><i></i><i></i><i></i><span>companion · painel da empresa</span></div>
+          <div class="web-body">
+            <div class="web-row">
+              <div class="web-card"><small>Equipe ativa</small><b>—</b><div class="bar"><i style="width:62%"></i></div></div>
+              <div class="web-card"><small>Tarefas abertas</small><b>—</b><div class="bar"><i style="width:38%"></i></div></div>
+              <div class="web-card"><small>Metas ativas</small><b>—</b><div class="bar"><i style="width:74%"></i></div></div>
+            </div>
+            <div class="web-list">
+              <div><span>Escala · Unidade Centro</span><span>publicada</span></div>
+              <div><span>Demandas do setor Geral</span><span>3 em aberto</span></div>
+              <div><span>Jornadas pendentes de revisão</span><span>hoje</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="reveal">
+        <span class="kicker">Painel web</span>
+        <h2 style="font-family:var(--display);font-size:clamp(28px,3.6vw,38px);letter-spacing:-.03em;margin:12px 0">A gestão no navegador, do computador ou do celular.</h2>
+        <p style="color:var(--muted);font-size:16px">O que o gerente cria no painel aparece no aplicativo do time. O que o time conclui aparece no painel. A mesma API, a mesma verdade.</p>
+        <ul class="checklist">
+          <li><svg><use href="#i-check"/></svg>Dashboard, funcionários, matrículas, setores e filiais.</li>
+          <li><svg><use href="#i-check"/></svg>Escalas, jornadas, atividades, tarefas, demandas e metas.</li>
+          <li><svg><use href="#i-check"/></svg>Relatórios, indicadores e exportação em PDF.</li>
+          <li><svg><use href="#i-check"/></svg>Tema, notificações e configurações da empresa.</li>
+        </ul>
+        <div style="margin-top:22px"><a class="btn soft" href="painel/">Abrir painel da empresa</a></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="themes-wrap" id="temas">
+    <section>
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="kicker">Personalização</span>
+          <h2>Dez temas, uma identidade que continua sendo Companion.</h2>
+          <p>Combinações de cor, tipografia e acabamento inspiradas no varejo brasileiro — sem copiar marcas. Escolha, pré-visualize e aplique para toda a empresa.</p>
+        </div>
+        <div class="theme-picker" id="themePicker" role="group" aria-label="Pré-visualizar temas"></div>
+        <div class="theme-stage">
+          <div class="theme-preview reveal" id="themePreview" aria-live="polite">
+            <div class="tp-top"><div class="tp-brand"><i>C</i>Companion</div><span class="tp-button">Registrar</span></div>
+            <div class="tp-main">
+              <span class="tp-tag">Jornada ativa</span>
+              <h3 class="tp-h">Bom dia, equipe.</h3>
+              <p class="tp-sub">Tudo o que importa para hoje, em um só lugar.</p>
+              <div class="tp-cards">
+                <div class="tp-card"><small>Entrada</small><b>07:58</b></div>
+                <div class="tp-card"><small>Descanso</small><b>12:00</b></div>
+                <div class="tp-card"><small>Tarefas</small><b>04</b></div>
+              </div>
+            </div>
+          </div>
+          <div class="theme-notes reveal">
+            <h3 id="themeName">Aurora</h3>
+            <p id="themeDesc">Azul de produto com esmeralda: a identidade padrão do Companion.</p>
+            <div class="theme-meta" id="themeMeta"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <section id="planos">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="kicker">Planos</span>
+        <h2>Um plano para cada tamanho de operação.</h2>
+        <p id="plansNote">Condições definidas sob medida para o tamanho da sua operação.</p>
+      </div>
+      <div class="plans" id="plansGrid"></div>
+      <div class="empty-note" id="plansEmpty" hidden>Os planos estão sendo configurados. Fale com a gente para receber as condições atuais.</div>
+    </div>
+  </section>
+
+  <section id="contratar" style="padding-top:0">
+    <div class="wrap">
+      <div class="contact-wrap">
+        <div class="contact-grid">
+          <div>
+            <span class="kicker" style="color:#8fb0ff">Contratação</span>
+            <h2>Vamos entender a sua operação?</h2>
+            <p>Preencha os dados e receba uma demonstração guiada. Respondemos com um diagnóstico inicial e a proposta adequada ao seu porte.</p>
+            <ul class="contact-info">
+              <li><strong>E-mail</strong><br><a id="contactEmail" href="#">—</a></li>
+              <li><strong>WhatsApp</strong><br><a id="contactWhats" href="#" target="_blank" rel="noopener">—</a></li>
+              <li><strong>Atendimento</strong><br>Segunda a sábado, horário comercial.</li>
+            </ul>
+          </div>
+          <form class="form" id="orderForm" novalidate>
+            <div class="form-row">
+              <div class="field"><label for="companyName">Nome da empresa</label><input id="companyName" name="companyName" required autocomplete="organization"><span class="err" data-for="companyName"></span></div>
+              <div class="field"><label for="contactName">Responsável</label><input id="contactName" name="contactName" required autocomplete="name"><span class="err" data-for="contactName"></span></div>
+            </div>
+            <div class="form-row">
+              <div class="field"><label for="email">E-mail</label><input id="email" name="email" type="email" required autocomplete="email"><span class="err" data-for="email"></span></div>
+              <div class="field"><label for="phone">Telefone / WhatsApp</label><input id="phone" name="phone" required inputmode="tel" autocomplete="tel" placeholder="(00) 00000-0000"><span class="err" data-for="phone"></span></div>
+            </div>
+            <div class="form-row">
+              <div class="field"><label for="employees">Nº aproximado de funcionários</label>
+                <select id="employees" name="employees">
+                  <option value="">Selecione</option>
+                  <option>Até 10</option><option>11 a 30</option><option>31 a 80</option><option>81 a 200</option><option>Mais de 200</option>
+                </select>
+              </div>
+              <div class="field"><label for="segment">Segmento</label>
+                <select id="segment" name="segment">
+                  <option value="">Selecione</option>
+                  <option>Supermercado / varejo alimentar</option><option>Varejo em geral</option><option>Restaurante / food service</option><option>Logística</option><option>Serviços</option><option>Indústria</option><option>Outro</option>
+                </select>
+              </div>
+            </div>
+            <div class="field"><label for="message">Mensagem (opcional)</label><textarea id="message" name="message" placeholder="Conte um pouco sobre a operação, filiais e o que precisa resolver primeiro."></textarea></div>
+            <input class="hp" id="website" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <button class="btn" type="submit" id="submitBtn">Solicitar demonstração</button>
+            <div class="form-status" id="formStatus" role="status"></div>
+            <small class="privacy">Ao enviar, seus dados são registrados para contato comercial. Não compartilhamos com terceiros. Veja a <a href="privacidade.html">política de privacidade</a>.</small>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="section-head reveal"><span class="kicker">Dúvidas</span><h2>Perguntas frequentes.</h2></div>
+      <div class="faq">
+        <details><summary>O Companion é um aplicativo por empresa?</summary><p>Não. É um único aplicativo que se conecta à empresa do funcionário. Empresas, filiais, setores e permissões ficam no servidor; o aparelho apenas apresenta o que a sessão autoriza.</p></details>
+        <details><summary>Funciona sem internet?</summary><p>Sim. Registros ficam em fila local com identificador único e são reenviados quando a conexão volta. O painel indica o que ainda está pendente de sincronização.</p></details>
+        <details><summary>Como funciona a matrícula do gerente?</summary><p>O gerente pode alterar a própria matrícula no aplicativo após confirmar a identidade. O servidor valida a disponibilidade e atualiza o vínculo. O nível de autorização nunca vem do aparelho.</p></details>
+        <details><summary>Os dados de uma empresa ficam visíveis para outra?</summary><p>Não. Toda consulta é filtrada pelo identificador da empresa presente na sessão assinada pelo servidor. Requisições com identificadores trocados manualmente são recusadas e registradas.</p></details>
+        <details><summary>Dá para mudar o visual?</summary><p>Sim. São dez temas prontos, com pré-visualização, aplicáveis ao aplicativo e ao painel. A estrutura e a marca Companion continuam reconhecíveis.</p></details>
+        <details><summary>Como são cobradas as assinaturas?</summary><p>As condições são definidas na proposta. A estrutura já prevê plano, limite de funcionários, vencimento e histórico de pagamentos; a cobrança online será ativada quando o provedor for configurado.</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="#topo" aria-label="Companion">
+          <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#2b5ce6"/><path d="M41 21.5a13.5 13.5 0 1 0 0 21" fill="none" stroke="#fff" stroke-width="5.5" stroke-linecap="round"/><circle cx="44.5" cy="32" r="4.3" fill="#10b981"/></svg>
+          <span><small>Plataforma de operação</small><b>Companion</b></span>
+        </a>
+        <p>Software de gestão de jornada, escalas, tarefas e resultados para empresas de diferentes segmentos.</p>
+      </div>
+      <div><h5>Produto</h5><ul><li><a href="#recursos">Recursos</a></li><li><a href="#aplicativo">Aplicativo</a></li><li><a href="#painel">Painel web</a></li><li><a href="#temas">Temas</a></li><li><a href="#planos">Planos</a></li></ul></div>
+      <div><h5>Empresa</h5><ul><li><a href="#contratar">Contratação</a></li><li><a href="#faq">Dúvidas</a></li><li><a href="privacidade.html">Privacidade</a></li><li><a href="termos.html">Termos de uso</a></li></ul></div>
+      <div><h5>Acesso</h5><ul><li><a href="painel/">Painel da empresa</a></li><li><a href="admin/">Administração</a></li><li><a id="footWhats" href="#" target="_blank" rel="noopener">WhatsApp</a></li><li><a id="footEmail" href="#">E-mail</a></li></ul></div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span id="year">2026</span> Companion. Todos os direitos reservados.</span>
+      <span>Feito por <a href="https://orenandnv.github.io" target="_blank" rel="noopener noreferrer">@orenandnv</a></span>
+    </div>
+  </div>
+</footer>
+
+<a class="wa-float" id="waFloat" href="#" target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
+  <svg aria-hidden="true"><use href="#i-wa"/></svg><span>Falar no WhatsApp</span>
+</a>
+
+<script src="assets/config.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
