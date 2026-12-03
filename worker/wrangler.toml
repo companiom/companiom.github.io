@@ -1,0 +1,24 @@
+name = "companion-api"
+main = "src/index.js"
+compatibility_date = "2026-01-15"
+workers_dev = true
+
+# D1: crie com `wrangler d1 create companion` e cole o database_id aqui.
+[[d1_databases]]
+binding = "DB"
+database_name = "companion"
+database_id = "d35a354e-9327-4af0-8952-8f068dfcfb24"
+
+[vars]
+SITE_ORIGINS = "https://companiom.github.io,https://www.companiom.github.io,http://localhost:3000,http://localhost:8080,http://localhost:8787"
+ENVIRONMENT = "production"
+
+# Segredos (nunca neste arquivo):
+#   wrangler secret put SESSION_SECRET      (>= 32 caracteres aleatórios)
+#   wrangler secret put SETUP_TOKEN         (token de uso único para criar o admin geral)
+#   wrangler secret put WHATSAPP_TOKEN      (opcional — WhatsApp Cloud API)
+#   wrangler secret put WHATSAPP_PHONE_ID   (opcional)
+#   wrangler secret put ADMIN_WHATSAPP      (opcional — número que recebe alertas)
+
+[observability]
+enabled = true
