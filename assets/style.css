@@ -313,6 +313,10 @@ footer { background: #fff; border-top: 1px solid var(--line); padding: 44px 0 28
 }
 .wa-float.show { display: inline-flex; animation: waEnter .34s cubic-bezier(.22,.8,.24,1) both; }
 .wa-float svg { width: 22px; height: 22px; transform-origin: 50% 50%; animation: waIcon 6s ease-in-out infinite; transition: transform .24s cubic-bezier(.22,.8,.24,1); }
+@media (hover: hover) {
+  .wa-float:hover:not(.is-pressed):not(.is-opening) { transform: translateY(-2px) scale(1.015); box-shadow: 0 20px 40px -14px rgba(16, 90, 48, .8); }
+  .wa-float:hover:not(.is-pressed):not(.is-opening) svg { animation: none; transform: rotate(-6deg) scale(1.06); }
+}
 .wa-float:active, .wa-float.is-pressed {
   transform: scale(.94) translateY(1px);
   box-shadow: 0 8px 18px -12px rgba(16, 90, 48, .9);
@@ -324,10 +328,6 @@ footer { background: #fff; border-top: 1px solid var(--line); padding: 44px 0 28
   box-shadow: 0 0 0 6px rgba(31, 170, 89, .16), 0 14px 30px -14px rgba(16, 90, 48, .75);
 }
 .wa-float.is-opening svg { animation: none; transform: scale(1.08); }
-@media (hover: hover) {
-  .wa-float:hover { transform: translateY(-2px) scale(1.015); box-shadow: 0 20px 40px -14px rgba(16, 90, 48, .8); }
-  .wa-float:hover svg { animation: none; transform: rotate(-6deg) scale(1.06); }
-}
 @keyframes waEnter {
   from { opacity: 0; transform: translateY(8px) scale(.96); }
   to { opacity: 1; transform: none; }
