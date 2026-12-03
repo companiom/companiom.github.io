@@ -251,8 +251,14 @@ section { padding: 78px 0; }
 .contact-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 40px; padding: 44px; position: relative; z-index: 1; }
 .contact-grid h2 { font-family: var(--display); font-size: clamp(26px, 3vw, 36px); letter-spacing: -.03em; margin: 10px 0 12px; }
 .contact-grid p { color: #b7c3d9; font-size: 14.5px; }
-.contact-info { list-style: none; padding: 0; margin: 22px 0 0; display: grid; gap: 10px; font-size: 13.5px; color: #cdd7e8; }
-.contact-info a { color: #fff; }
+.contact-steps { list-style: none; padding: 0; margin: 26px 0 0; display: grid; gap: 16px; font-size: 13.5px; color: #cdd7e8; }
+.contact-steps li { display: flex; gap: 12px; align-items: flex-start; }
+.contact-steps li > span {
+  flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center;
+  background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.18);
+  font-size: 12px; font-weight: 700; color: #fff;
+}
+.contact-steps strong { display: block; color: #fff; font-size: 14px; margin-bottom: 2px; }
 .form { background: #fff; color: var(--ink); border-radius: 16px; padding: 24px; display: grid; gap: 12px; }
 .field { display: grid; gap: 5px; }
 .field label { font-size: 12px; font-weight: 600; color: var(--ink-2); }

@@ -76,13 +76,10 @@
     var link = waLink(state.whatsapp);
     var float = $('#waFloat');
     var foot = $('#footWhats');
-    var contact = $('#contactWhats');
     if (link) {
-      float.href = link;
-      float.classList.add('show');
+      if (float) { float.href = link; float.classList.add('show'); }
       if (foot) foot.href = link;
-      if (contact) { contact.href = link; contact.textContent = '+55 ' + fmtPhone(state.whatsapp); }
-    } else {
+    } else if (float) {
       float.classList.remove('show');
       float.removeAttribute('href');
     }
@@ -111,11 +108,9 @@
     if (c.contact && c.contact.email) {
       state.email = c.contact.email;
       var mail = $('#contactEmail');
-      mail.href = 'mailto:' + state.email;
-      mail.textContent = state.email;
+      if (mail) { mail.href = 'mailto:' + state.email; mail.textContent = state.email; }
       var footEmail = $('#footEmail');
-      footEmail.href = 'mailto:' + state.email;
-      footEmail.textContent = state.email;
+      if (footEmail) { footEmail.href = 'mailto:' + state.email; footEmail.textContent = state.email; }
     }
     setWhatsApp((c.contact && c.contact.whatsapp) || cfg.whatsapp);
     if (c.notice) {
